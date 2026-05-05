@@ -1,0 +1,41 @@
+{
+  "name": "aipresentation",
+  "version": "1.0.0",
+  "imports": {
+    "@/*": [
+      "./src/*"
+    ]
+  },
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "test:bdd": "cross-env NODE_OPTIONS=\"--import tsx\" cucumber-js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JPedroDuarte23/AIpresentation.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/JPedroDuarte23/AIpresentation/issues"
+  },
+  "homepage": "https://github.com/JPedroDuarte23/AIpresentation#readme",
+  "dependencies": {
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.8.2",
+    "@types/node": "^25.6.0",
+    "cross-env": "^10.1.0",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.5"
+  }
+}
