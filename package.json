@@ -12,6 +12,10 @@
     "doc": "docs"
   },
   "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
     "test": "vitest run",
     "test:bdd": "cross-env NODE_OPTIONS=\"--import tsx\" cucumber-js"
   },
@@ -28,11 +32,17 @@
   },
   "homepage": "https://github.com/JPedroDuarte23/AIpresentation#readme",
   "dependencies": {
+    "@langchain/core": "^1.1.45",
+    "@langchain/google-genai": "^2.1.30",
+    "next": "^16.2.6",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
     "zod": "^4.4.3"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^12.8.2",
     "@types/node": "^25.6.0",
+    "@types/react": "19.2.14",
     "cross-env": "^10.1.0",
     "tsx": "^4.21.0",
     "typescript": "^6.0.3",
