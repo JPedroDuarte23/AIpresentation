@@ -137,7 +137,6 @@ describe('Generate Request Payload Validation (Zod)', () => {
     const result = generateRequestSchema.safeParse(invalidPayload);
     expect(result.success).toBe(false);
   });
-  });
 
   // Limite Máximo de Caracteres (Proteção contra Token Limits e DOS)
   it('Deve rejeitar a requisição se os dados excederem os limites máximos de segurança', () => {

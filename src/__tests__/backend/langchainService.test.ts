@@ -1,7 +1,41 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { CoverLetterGeneratorService } from '@/lib/services/coverLetterGenerator.service';
 import { GenerateRequestDTO } from '@/lib/models/GenerateRequest';
 
+vi.mock('@langchain/google-genai', () => {
+  return {
+    ChatGoogleGenerativeAI: class {
+      config: any;
+      constructor(config: any) {
+        this.config = config;
+      }
+      async invoke() {
+        if (this.config.apiKey === 'invalid-api-key-000') {
+          throw new Error('401 API key not valid');
+        }
+        if (this.config.apiKey === 'valid-key-but-service-down') {
+          throw new Error('503 Service Unavailable');
+        }
+        return { content: 'Esta é a carta de apresentação gerada. Sem léxico proibido.' };
+      }
+    }
+  };
+});
+
+// Como no serviço usamos promptTemplate.pipe(this.llm), precisamos mockar o core/prompts também para evitar complexidade do pipe
+vi.mock('@langchain/core/prompts', () => {
+  return {
+    PromptTemplate: {
+      fromTemplate: vi.fn().mockReturnValue({
+        pipe: vi.fn().mockImplementation((llm) => {
+          return {
+            invoke: (...args: any[]) => llm.invoke(...args)
+          };
+        })
+      })
+    }
+  };
+});
 describe('CoverLetterGeneratorService (LangChain Integration)', () => {
 
   it('Deve instanciar o serviço de geração passando a chave de API (API Key)', () => {

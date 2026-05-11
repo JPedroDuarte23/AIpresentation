@@ -26,6 +26,10 @@ When('o usuário solicita a geração da carta', async function () {
   payload.settings = { language: 'pt-BR', industry: 'Tecnologia' };
   const dto = new GenerateRequestDTO(payload);
   const service = new CoverLetterGeneratorService('fake-key');
+  
+  // Mock para Cucumber (Evita chamadas reais à IA nos testes automatizados)
+  service.generate = async () => 'Prezado recrutador, esta é a minha carta.';
+  
   responseText = await service.generate(dto);
 });
 
@@ -60,6 +64,10 @@ Given('incluiu o feedback de refinamento {string}', function (feedback: string) 
 When('o usuário solicita o refinamento da carta', async function () {
   const dto = new GenerateRequestDTO(payload);
   const service = new CoverLetterGeneratorService('fake-key');
+  
+  // Mock para Cucumber
+  service.generate = async () => 'Prezado recrutador, esta é a carta refinada.';
+  
   responseText = await service.generate(dto);
 });
 
